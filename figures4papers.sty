@@ -1,0 +1,151 @@
+%% figures4papers.sty — TikZ/pgfplots port of the figures4papers house style
+%% (Chen Liu, https://github.com/ChenLiu-1996/figures4papers, CC BY-NC 4.0)
+%%
+%% Usage in a paper:   \usepackage{figures4papers}
+%%   then \input{fig_xxx_body.tex} or \includestandalone{fig_xxx} (standalone pkg),
+%%   or copy the tikzpicture out of any fig_*.tex file.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{figures4papers}[2026/11/09 figures4papers house style for pgfplots]
+
+%% ---------- fonts: Helvetica text + sans-serif math ---------------------------
+\newif\iff@p@helvet \f@p@helvettrue
+\DeclareOption{nohelvet}{\f@p@helvetfalse}
+\ProcessOptions\relax
+\iff@p@helvet
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[scaled=0.92]{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+\RequirePackage{amsmath,amssymb}
+% sansmath disabled for the Times (CAS) edition
+% \AtBeginDocument{\sansmath}
+
+%% ---------- packages ----------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{pgfplots}
+\RequirePackage{pgfplotstable}
+\RequirePackage[outline]{contour}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,patterns.meta,arrows.meta,calc,positioning,3d,
+  shadings,fadings,decorations.markings,matrix,backgrounds}
+\usepgfplotslibrary{groupplots,fillbetween,polar,dateplot,colormaps}
+\contourlength{0.55pt}
+
+%% ---------- palette (semantic) ------------------------------------------------
+\definecolor{f4pBlue}{HTML}{0F4D92}       % proposed / ours
+\definecolor{f4pBlueSec}{HTML}{3775BA}    % ours (variant), ablation base
+\definecolor{f4pBlueDark}{HTML}{0C2458}
+\definecolor{f4pGreenA}{HTML}{DDF3DE}     % related methods, light -> strong
+\definecolor{f4pGreenB}{HTML}{AADCA9}
+\definecolor{f4pGreenC}{HTML}{8BCF8B}
+\definecolor{f4pRedA}{HTML}{F6CFCB}       % baselines / contrasts, light -> strong
+\definecolor{f4pRedB}{HTML}{E9A6A1}
+\definecolor{f4pRedStrong}{HTML}{B64342}
+\definecolor{f4pYellow}{HTML}{FFF6CC}
+\definecolor{f4pNeutral}{HTML}{CFCECE}    % reference / background
+\definecolor{f4pGray}{HTML}{767676}
+\definecolor{f4pGrayDark}{HTML}{4D4D4D}
+\definecolor{f4pGold}{HTML}{FFD700}       % single highlight
+\definecolor{f4pTeal}{HTML}{42949E}
+\definecolor{f4pViolet}{HTML}{9A4D8E}
+\definecolor{f4pMagenta}{HTML}{EA84DD}
+
+%% ---------- text helpers ------------------------------------------------------
+% value written in gold with a black outline (in-bar labels, Brainteaser style)
+\newcommand{\ffpOutlined}[1]{\contour{black}{\textcolor{f4pGold}{#1}}}
+% metric direction markers
+\newcommand{\mup}{$\uparrow$}
+\newcommand{\mdown}{$\downarrow$}
+
+%% ---------- hatch patterns (print-safe encodings) -----------------------------
+%  matplotlib hatch  ->  style
+%     '/'  -> hatch fwd     '\\' -> hatch back    'x' -> hatch cross
+%     '|'  -> hatch vert    '-'  -> hatch horiz   '.' -> hatch dots
+\tikzset{
+  f4p hatch distance/.initial=2.6pt,
+  f4p hatch width/.initial=0.45pt,
+  hatch fwd/.style={postaction={pattern={Lines[angle=45,
+      distance=\pgfkeysvalueof{/tikz/f4p hatch distance},
+      line width=\pgfkeysvalueof{/tikz/f4p hatch width}]},pattern color=black}},
+  hatch back/.style={postaction={pattern={Lines[angle=-45,
+      distance=\pgfkeysvalueof{/tikz/f4p hatch distance},
+      line width=\pgfkeysvalueof{/tikz/f4p hatch width}]},pattern color=black}},
+  hatch cross/.style={postaction={pattern={Hatch[angle=45,
+      distance=\pgfkeysvalueof{/tikz/f4p hatch distance},
+      line width=\pgfkeysvalueof{/tikz/f4p hatch width}]},pattern color=black}},
+  hatch vert/.style={postaction={pattern={Lines[angle=90,
+      distance=\pgfkeysvalueof{/tikz/f4p hatch distance},
+      line width=\pgfkeysvalueof{/tikz/f4p hatch width}]},pattern color=black}},
+  hatch horiz/.style={postaction={pattern={Lines[angle=0,
+      distance=\pgfkeysvalueof{/tikz/f4p hatch distance},
+      line width=\pgfkeysvalueof{/tikz/f4p hatch width}]},pattern color=black}},
+  hatch dots/.style={postaction={pattern={Dots[angle=45,distance=2.2pt,radius=0.35pt]},
+      pattern color=black}},
+  hatch none/.style={},
+}
+
+%% ---------- line styles (TikZ level, so they work in axes AND legend swatches) ---
+\tikzset{
+  % lines with round markers
+  f4p line/.style={line width=1.3pt, mark=*, mark size=1.7pt, mark options={solid}},
+  % dashed reference / baseline
+  f4p ref/.style={densely dashed, line width=1.2pt, black!35},
+}
+
+%% ---------- legend panel (dedicated legend, no frame) -------------------------
+% \ffpSwatch{<tikz style for the swatch>}{<label>}   one row of a legend matrix
+% \ffpLineSwatch{<line style>}{<label>}
+\tikzset{
+  f4p legend/.style={matrix of nodes, ampersand replacement=\&, nodes={anchor=west, inner sep=1pt,
+      font=\sffamily\footnotesize}, column sep=3pt, row sep=1.5pt,
+      inner sep=0pt},
+}
+\newcommand{\ffpSwatch}[1]{\tikz[baseline=-0.6ex]\path[#1] (0,-0.75ex) rectangle (1.6em,0.75ex);}
+\newcommand{\ffpLineSwatch}[1]{\tikz[baseline=-0.6ex]\draw[#1] (0,0) -- (1.8em,0);}
+
+%% ---------- axis styles -------------------------------------------------------
+\pgfplotsset{
+  % base house style: L-shaped spines, outward ticks, no grid, no legend frame
+  f4p/.style={
+    scale only axis,
+    axis on top,
+    axis lines*=left,
+    axis line style={line width=1.1pt, -},
+    every tick/.style={line width=0.8pt, black},
+    major tick length=3pt,
+    tick align=outside,
+    tick pos=left,
+    clip=false,
+    font=\sffamily\footnotesize,
+    tick label style={font=\sffamily\scriptsize},
+    label style={font=\sffamily\footnotesize},
+    title style={font=\sffamily\footnotesize, yshift=-2pt},
+    legend style={draw=none, fill=none, font=\sffamily\scriptsize,
+                  cells={anchor=west}, row sep=-1pt},
+    legend cell align=left,
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    every axis plot/.append style={line join=round},
+  },
+  % compact analytic plots (sweeps, curves)
+  f4p compact/.style={f4p, axis line style={line width=0.9pt,-},
+    every tick/.style={line width=0.7pt, black}},
+  % categorical bar panel: methods named in legend, x ticks hidden
+  f4p bars/.style={f4p, xtick=\empty, xmajorticks=false,
+    enlarge x limits={abs=0.65}},
+  % scientific-notation y axis with offset label (matplotlib sci style)
+  f4p sci y/.style={scaled y ticks=base 10:#1,
+    every y tick scale label/.style={at={(yticklabel cs:1.02)}, anchor=south west,
+       inner sep=0pt, font=\sffamily\scriptsize}},
+  % one bar per \addplot, each carrying its own colour
+  f4p bar/.style={ybar, bar shift=0pt, bar width=#1, draw=none},
+  f4p bar/.default=0.8,
+  % error bars with caps
+  f4p err/.style={error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.8pt, black},
+    error mark options={rotate=90, mark size=2.2pt, line width=0.8pt, black}},
+  f4p xerr/.style={error bars/.cd, x dir=both, x explicit, error mark=|,
+    error bar style={line width=0.7pt, black},
+    error mark options={mark size=2pt, line width=0.7pt, black, rotate=0}},
+}
+\endinput

@@ -1,0 +1,121 @@
+\section{Results}\label{sec:results}
+
+We organize the results around four questions. RQ1: does quantization degrade the edit confidences, and does the gate need recalibrated confidences? RQ2: do the two controlled rates hold, how often does a single calibration draw miss its target, and how do the rates behave under shift and with small calibration sets? RQ3: what correction quality and cost does RC-Cascade reach against the baselines on the official test sets? RQ4: which components carry the result?
+
+\subsection{RQ1: confidence quality after quantization}
+Quantization barely changed the edit confidences of the device tagger. The INT8 model had an edit-level expected calibration error (ECE) of \eceIntRaw{} against \eceFpRaw{} for its FP32 parent, and its reliability curve stayed close to the diagonal (\cref{fig:rel}). A global temperature fitted on $\mathcal{F}$ came out at $T=\tempDev$ and left the INT8 ECE at \eceIntTS{} (\cref{fig:ece}), so there was little miscalibration to remove. The SWEET server, whose word confidence is a minimum over three passes, was less calibrated (ECE \eceSrvRaw{}) but ranked its edits well: the gate needs a ranking, not calibrated probabilities. For the device-only gate, thresholds calibrated on FP32 confidences and deployed on the INT8 model gave a document over-correction rate of \xferRisk{} at $\alpha=0.10$ against \xferRiskInt{} for INT8-calibrated thresholds, so the quantization shift was too small to break the gate for this model; fitting on the deployed model remains the choice that \cref{prop:oc} formally covers.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig02_reliability.tex}
+\caption{Reliability of edit confidences on QALB-2014 test.}\label{fig:rel}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig03_ece.tex}
+\caption{Edit ECE before and after temperature scaling.}\label{fig:ece}\end{minipage}
+\end{figure*}
+
+\subsection{RQ2: validity of the controlled rates}
+The fixed official splits give one calibration draw per seed, which cannot show a property that holds on average over draws. We therefore pooled the documents of $\mathcal{C}_2$ with those of QALB-2014 test, kept $\mathcal{F}$ and $\mathcal{C}_1$ fixed, and drew \nRep{} random re-splits per device seed into a calibration set of the size of $\mathcal{C}_2$ and an evaluation set. Throughout RQ2 we report the quantity that \cref{prop:oc} bounds, the tag-level loss $L$ of \cref{eq:loss}, which counts every applied proposal on a word that the reference keeps. A visible change to a kept word requires such a proposal, so OC$_\mathrm{doc}\le L$ up to differences between the tag alignment and the scorer's alignment; empirically OC$_\mathrm{doc}$ was at most $L$ in \nLossGe{} of \nLossPairs{} seed--test-set--target combinations, because some applied tags leave the word unchanged, and exceeded it by less than 0.002 in the remaining one, on the L2 essays. The mean realized loss of CRC was \voCrcFive{}, \voCrcTen{} and \voCrcTwenty{} for $\alpha=0.05$, $0.10$ and $0.20$ (\cref{fig:validity}), just below each target, as \cref{prop:oc} predicts. Because the guarantee is marginal, a single draw exceeded $\alpha=0.10$ in \voAboveCrcTen{}\% of the re-splits. RCPS-HB removed these excesses: it exceeded the target in \voAboveHbTen{}\% of the re-splits at $\alpha=0.10$ for $\delta=0.1$, at a mean realized rate of \voHbTen{}. The mean document deferral rate was \defMeanOne{}, \defMeanTwo{} and \defMeanThree{} for $\beta=0.1$, $0.2$ and $0.3$ (\cref{fig:defer}).
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig04_validity.tex}
+\caption{Realized over-correction over re-splits.}\label{fig:validity}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig05_defer.tex}
+\caption{Realized deferral rate against the budget $\beta$.}\label{fig:defer}\end{minipage}
+\end{figure*}
+
+A gate calibrated on device-only losses and then deployed in the cascade carries no guarantee, because deferred segments carry server edits whose confidences the device-only threshold does not account for. With SWEET as the server the damage was confined to the strictest target: at $\alpha=0.05$ the realized loss averaged \naiveFive{} and exceeded the target in \naiveAboveFive{}\% of the re-splits, whereas at $\alpha=0.10$ it averaged \naiveTen{}, close to the composed gate. Whether a device-only gate is safe therefore depends on how the two tiers' confidences happen to align, which the composed calibration makes irrelevant.
+
+The size of the calibration set decides which rule is usable, and it is where the guarantee pays off in practice. With the Hoeffding bound of \cref{eq:rcps}, RCPS returned the trivial gate (no edits) in \rcTrivHHundredTen{}\% of draws with $n_2=100$ documents at $\alpha=0.10$, whereas the Hoeffding--Bentkus form did so in \rcTrivHbHundredTen{}\% and exceeded the target in \rcAboveHbHundredTen{}\% of draws (\cref{fig:viol,fig:ncal}).
+
+\hl{A deployment for a new writer population or domain rarely starts with hundreds of annotated documents, so the three gate rules were compared directly at 25, 50, 100 and \nCalFull{} calibration documents with the deferral threshold fixed (\cref{tab:calsize}). The heuristic rule, which picks the most permissive threshold whose empirical risk meets $\alpha$, overshot the target on average with few documents: its mean realized loss at $\alpha=0.10$ was \csHeuTwentyFiveL{} with 25 documents and \csHeuFiftyL{} with 50, and \csHeuTwentyFiveAbove{}\% of draws exceeded the target with 25 documents. CRC held the mean below $\alpha$ at every size (\csCrcTwentyFiveL{} with 25 documents) and cut the share of exceeding draws to \csCrcTwentyFiveAbove{}\%, while lowering word-level $F_{0.5}$ from \csHeuTwentyFiveF{} to \csCrcTwentyFiveF{}. RCPS-HB exceeded the target in \csHbTwentyFiveAbove{}\% of draws with 25 documents but withheld most edits ($F_{0.5}$ \csHbTwentyFiveF{}); with \nCalFull{} documents it reached \csHbFullF{} against \csCrcFullF{} for CRC, and the heuristic and CRC thresholds nearly coincided. The practical advantage over a heuristic cascade is therefore largest where calibration data are scarce: there the heuristic threshold breaks its stated target on average, CRC keeps the average, and RCPS-HB keeps single deployments within it at a recall cost that shrinks as documents are added.}
+
+\input{generated/tab_calsize.tex}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig12_viol.tex}
+\caption{Share of re-splits above $\alpha$: CRC, RCPS-HB, Pareto testing.}\label{fig:viol}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig14_ncal.tex}
+\caption{Effect of calibration-set size on the realized rate.}\label{fig:ncal}\end{minipage}
+\end{figure*}
+
+The fixed official test sets are not exchangeable with the development documents, and here the guarantee met its limits (\cref{fig:shift}). At $\alpha=0.10$ the realized loss was \shiftTestTen{} on QALB-2014 test and \shiftLtwoTen{} on the L2 essays, but \shiftTestFifteenTen{} on the QALB-2015 L1 comments written a year later, and at $\alpha=0.20$ it exceeded the target on all three sets (\shiftTestTwenty{}, \shiftTestFifteenTwenty{} and \shiftLtwoTwenty{}). At $\beta=0.20$, the over-correction measured on the corrected text stayed below $\alpha$ on every set (\cref{tab:sota,tab:gen}), but only because of the margin between $L$ and OC$_\mathrm{doc}$; at $\beta=0.50$ it reached \ocRCHiCFf{}\% on the QALB-2015 L1 comments, above $\alpha=0.20$. At the strictest target, $\alpha=0.05$, the loss stayed at or below the target on all three sets (\shiftTestFive{}, \shiftTestFifteenFive{} and \shiftLtwoFive{}). An adverse shift built on purpose, calibrating on the half of the development documents with the lowest edit rate and evaluating on the L2 essays, pushed the CRC loss to \advCrcTen{} at $\alpha=0.10$; RCPS-HB kept it at \advHbTen{} (at most \advMaxHbTen{} over seeds), so its margin absorbed a shift that the marginal guarantee did not. A segment budget does not bound the text that leaves the device, because uncertain segments tend to be long: over the re-splits, a segment budget of $\beta=0.20$ let a mean \bvSegMean{} of each document's bytes leave the device, whereas the byte budget held this share at \bvByteMean{}. On QALB-2014 test, the byte budget lowered the offloaded byte share from \offRCHi{}\% to \offByteHi{}\% at $\alpha=0.20$ (\cref{tab:sota}), just above the 20\% budget, and the document deferral rate was \ddRCHi{}\% for $\beta=0.20$; both overshoots are within the spread of single calibration draws that a marginal guarantee allows.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig06_shift.tex}
+\caption{Realized loss $L$ on the official test sets ($\beta=0.20$).}\label{fig:shift}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig07_pareto.tex}
+\caption{Quality against document over-correction.}\label{fig:pareto}\end{minipage}
+\end{figure*}
+
+\subsection{RQ3: comparison with the baselines}\label{sec:rq3}
+On QALB-2014 test, the SWEET server was the most accurate system and the most aggressive one (\cref{tab:sota}): it reached an M2 $F_{0.5}$ of \mFSrvArg{} and a word-level $F_{0.5}$ of \fSrvArg{}, and it changed a correct word in \ocSrvArg{}\% of a document's segments on average. The device tagger reached \mFDevArg{} M2 $F_{0.5}$ with \ocDevArg{}\% over-correction. The fixed confidence gate, tuned only for $F_{0.5}$ like GECToR's inference-time confidence thresholds \cite{Omelianchuk_2020}, lowered the rate to \ocFix{}\% and offers no handle on it.
+
+\input{generated/tab_sota.tex}
+
+Deferral under the composed gate adds server accuracy without adding the server's over-correction. At $\alpha=0.20$ and $\beta=0.20$, it lowered the document over-correction rate to \ocRCHi{}\% at a word-level $F_{0.5}$ of \fRCHi{} against \fDevArg{} for the device tagger, sending \dRCHi{}\% of segments and \offRCHi{}\% of the bytes to the server; deferral added \gainDeferHi{} points over the device-only gate RC-Device (\fDevHi{}). With half of the segment budget offloaded ($\beta=0.50$), RC-Cascade reached a word-level $F_{0.5}$ of \fRCHiC{}, which is \shareSrvHiC{}\% of the server's, at an over-correction rate of \ocRCHiC{}\% against \ocSrvArg{}\%. The cost of the guarantee is recall. At $\beta=0.20$, the M2 recall fell from \mRDevArg{} for the device tagger to \mRRCHi{} while M2 precision rose from \mPDevArg{} to \mPRCHi{}, so the M2 $F_{0.5}$ of RC-Cascade (\mFRCHi{}) stayed below that of every ungated system. A larger offload budget restored much of this recall: at $\beta=0.50$, M2 recall rose to \mRRCHiC{} at a precision of \mPRCHiC{}, and the M2 $F_{0.5}$ of \mFRCHiC{} exceeded those of the device tagger, the fixed gate and the GECToR-style tagger, while staying below the server's. The heuristic cascade selected nearly the same thresholds as RC-Cascade at $\alpha=0.10$ (word-level $F_{0.5}$ \fHeur{} against \fRCHead{}), as expected from RQ2. RCPS-HB and Pareto testing are discussed with the ablation.
+
+The same picture held on the QALB-2015 test sets (\cref{tab:gen}). On the L1 comments, RC-Cascade at $\alpha=0.20$ and $\beta=0.50$ reached a word-level $F_{0.5}$ of \fRCHiCFf{} against \fSrvArgFf{} for the server, at \ocRCHiCFf{}\% over-correction against \ocSrvArgFf{}\%. The L2 essays were the hardest set for every system: the server reached an M2 $F_{0.5}$ of only \mFSrvArgLt{} and the device tagger \mFDevArgLt{}, and the measured over-correction of RC-Cascade was \ocRCHiLt{}\% for $\beta=0.20$ against \ocSrvArgLt{}\% for the server, although learner text was not part of calibration.
+
+\input{generated/tab_gen.tex}
+
+Every RC-Cascade operating point lay at a lower over-correction rate than the ungated baselines (\cref{fig:pareto}), and the offload budget moves the frontier. At $\alpha=0.20$, raising $\beta$ from 0 to 0.5 raised the word-level $F_{0.5}$ from \fDevHi{} to \fRCHiC{} (\cref{fig:cost}), and \cref{fig:heat} gives the full $(\alpha,\beta)$ grid. With a strong server, offload buys quality more cheaply than risk does: starting from $\alpha=0.10$ and $\beta=0.20$, raising $\beta$ to 0.50 gave $F_{0.5}=\fRCHeadC{}$ at \ocRCHeadC{}\% over-correction, whereas raising $\alpha$ to 0.20 gave \fRCHi{} at \ocRCHi{}\%.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig08_cost.tex}
+\caption{Quality against deferral rate.}\label{fig:cost}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\resizebox{\linewidth}{!}{\input{figures/fig13_heat.tex}}
+\caption{$F_{0.5}$ over the $(\alpha,\beta)$ grid.}\label{fig:heat}\end{minipage}
+\end{figure*}
+
+The gate does not suppress all edit types equally (\cref{fig:radar}); edits are grouped by tag into punctuation, deletion, whole-word replacement and morphological edits (prefix/suffix rewrites). Recall of punctuation edits fell from \recPunctDev{}\% for the device tagger to \recPunctRC{}\% for RC-Cascade at $\alpha=0.10$, whereas morphological edits fell from \recMorphDev{}\% to \recMorphRC{}\%. Punctuation insertions are frequent and often optional in the references, so both taggers give them low confidence; a product that values punctuation could calibrate a separate gate for that edit group.
+
+Cost was dominated by deferral, not by the device. The INT8 device model ran in \devLatMs{}~ms per segment at the median (\devLatPns{}~ms at the 95th percentile) on one thread, \speedupOrt{} times faster than the same graph in FP32 under ONNX Runtime (ORT) and \speedupTorch{} times faster than eager PyTorch FP32 (\cref{fig:latency}), and its latency grew slowly with segment length (\cref{fig:scal}). The three-pass SWEET server, timed on two threads against one for the device, needed \srvLatMs{}~ms per segment on two threads before any network delay, \speedupSrv{} times the device time. \Cref{fig:rtt} combines these measurements with \cref{eq:latency}: for every round-trip time tested, the expected latency of RC-Cascade stayed below that of server-only correction because most segments never left the device.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\resizebox{\linewidth}{!}{\input{figures/fig15_bars.tex}}
+\caption{Recall by edit type.}\label{fig:radar}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\resizebox{\linewidth}{!}{\input{figures/fig09_latency.tex}}
+\caption{Per-segment latency (median, 5th--95th pct.).}\label{fig:latency}\end{minipage}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\resizebox{\linewidth}{!}{\input{figures/fig11_scal.tex}}
+\caption{Latency against segment length.}\label{fig:scal}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig10_rtt.tex}
+\caption{Expected latency against round-trip time.}\label{fig:rtt}\end{minipage}
+\end{figure*}
+
+\subsection{Recall under a tight offload budget}\label{sec:tradeoff}
+\hl{The recall that the gate withholds can be recovered in two ways: by sending more text to the server, or by gating and deferring more selectively. Both were measured at $\alpha=0.20$ with the byte budget, which bounds the share of text that leaves the device directly (\cref{tab:tradeoff}). With the uncertainty ranking and the shared gate, the official M2 recall rose from \toBaseBZeroMr{}\% with no offload to \toBaseBTwentyMr{}\% at $\beta=0.20$ and \toBaseBThirtyMr{}\% at $\beta=0.30$, and M2 $F_{0.5}$ rose from \toBaseBZeroMf{} to \toBaseBThirtyMf{}. The ungated device tagger scored higher (\frDevF{}, recall \frDevR{}\%) but over-corrected \ocDevArg{}\% of a document's segments. M2 counts every withheld low-confidence edit as a miss, whether or not applying it would have damaged correct text, so the gap to the ungated tagger is the price of the over-correction bound, not a loss of correction ability.}
+
+\hl{The type-aware gate of \cref{eq:typegate} recovered part of this recall at the same over-correction target. The offsets fitted on $\mathcal{F}$ lowered the threshold for deletions and whole-word replacements (by 0.09 and 0.18 on average over seeds and budgets) and left the punctuation threshold nearly unchanged, so more of the over-correction budget went to the rarer edit groups. At $\beta=0.10$ the gate raised M2 $F_{0.5}$ from \toBaseBTenMf{} to \toTgBTenMf{} for all five device seeds, and at $\beta=0.20$ it raised M2 recall from \toBaseBTwentyMr{}\% to \toTgBTwentyMr{}\% and M2 $F_{0.5}$ from \toBaseBTwentyMf{} to \toTgBTwentyMf{}, for four of the five seeds. At $\beta=0.30$ the gain shrank (\toBaseBThirtyMf{} against \toTgBThirtyMf{}), because the server then produced most of the edits that the offsets would have admitted.}
+
+\hl{The learned ranking spent the byte budget on different segments. Ranking by predicted gain per byte, it deferred many short segments: at $\beta=0.20$ it sent \toLbBTwentyPi{}\% of the segments but \toLbBTwentyBy{}\% of the bytes, against \toTgBTwentyPi{}\% and \toTgBTwentyBy{}\% for the uncertainty ranking, at an M2 $F_{0.5}$ of \toLbBTwentyMf{}. At $\beta=0.30$, combined with the type-aware gate, it reached the best trade-off measured: an M2 $F_{0.5}$ of \toLbBThirtyMf{} (recall \toLbBThirtyMr{}\%) with \toLbBThirtyBy{}\% of the bytes offloaded and a document over-correction rate of \toLbBThirtyOc{}\%, against \toBaseBThirtyMf{}, \toBaseBThirtyBy{}\% and \toBaseBThirtyOc{}\% for the uncertainty ranking with the shared gate (\cref{fig:tradeoff}). Its M2 $F_{0.5}$ exceeded that of the original design for all five seeds at every budget, but it multiplies the number of round trips, so it suits deployments where the privacy budget is counted in bytes and a round trip is cheap; where each round trip costs latency or energy, the uncertainty ranking with the type-aware gate is the better choice.}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig16_tradeoff_F.tex}
+\caption{\hl{M2 $F_{0.5}$ against offloaded bytes ($\alpha=0.20$).}}\label{fig:tradeoff}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\input{figures/fig16_tradeoff_R.tex}
+\caption{\hl{M2 recall against offloaded bytes ($\alpha=0.20$).}}\label{fig:tradeoffR}\end{minipage}
+\end{figure*}
+
+\input{generated/tab_tradeoff.tex}
+
+\hl{Neither change weakens the guarantees. Over \nRep{} re-splits per seed, the type-aware gate realized a mean loss of \tvTgTen{} at $\alpha=0.10$ and \tvTgTwenty{} at $\alpha=0.20$, and the learned ranking a mean byte share of \tvLd{} for $\beta=0.20$. Recall rose steadily with the byte budget for every variant (\cref{fig:tradeoffR}), so an operator who needs more recall at a fixed $\alpha$ buys it with offloaded bytes, and the two mechanisms lower the number of bytes each point of recall costs.}
+
+\subsection{RQ4: ablation}\label{sec:ablation}
+Each component was removed in turn at $\alpha=0.10$ and $\beta=0.20$, and every variant was scored on the design documents $\mathcal{F}$, so the test sets played no part in these choices (\cref{tab:ablation}). Removing the edit gate raised $F_{0.5}$ from \ablFFull{} to \ablFNoGate{} but raised the document over-correction rate from \ablOCFull{}\% to \ablOCNoGate{}\%, which confirms that the gate, not the tagger, controls the risk. Removing deferral lowered $F_{0.5}$ to \ablFNoDefer{}, the largest single loss. Replacing the BiGRU head by a linear head (one seed) gave \ablFLinear{} at a higher over-correction rate (\ablOCLinear{}\%), so on the official training data the head bought no quality; with \linLatMs{} against \devLatMs{}~ms per segment, the linear head is a competitive device choice that a five-seed study should settle. Keeping the device in FP32, adding temperature scaling and dropping the finite-sample correction all left quality and risk within about half a point of the full system, which supports deploying the INT8 model with uncalibrated confidences.
+
+\input{generated/tab_ablation.tex}
+
+Two refinements of the gate did not pay off. Tier-specific gates selected by Pareto testing reached a word-level $F_{0.5}$ of \fPtHi{} at $\alpha=0.20$ on QALB-2014 test, against \fHbHi{} for the shared gate under the same $(\alpha,\delta)$ guarantee (\cref{tab:sota}), so the extra freedom did not survive the fixed-sequence tests on the \nCalFull{} calibration documents. RCPS-HB itself cost \costHbHi{} $F_{0.5}$ points relative to CRC at $\alpha=0.20$, which is the price of a high-probability bound at this calibration size.
+
+\subsection{Statistical significance}
+Because documents, not segments, are the independent units, all tests resample or pair documents, and each is repeated for the device seeds; we report the mean difference and the widest interval and largest $p$-value over seeds. At $\alpha=0.10$, the document over-correction rate of RC-Cascade differed from that of the device tagger by \sdOCDev{} points (95\% document-bootstrap CI \sdOCciDev{}, Wilcoxon signed-rank $p$ \sdPwDev{}), from that of the SWEET server by \sdOCSrv{} points (CI \sdOCciSrv{}, $p$ \sdPwSrv{}) and from that of the fixed gate by \sdOCFix{} points (CI \sdOCciFix{}, $p$ \sdPwFix{}). \hl{Against the heuristic cascade at the same targets, the two rules chose the same thresholds for \heurSame{} of the five seeds; for the other \heurDiff{}, CRC chose the next stricter grid point, which lowered $F_{0.5}$ by \heurFlo{}--\heurFhi{} points and over-correction by \heurOClo{}--\heurOChi{} points (Wilcoxon $p\le\heurPmax{}$), so at full calibration size the two rules differ by at most one grid step.} These reductions cost word-level $F_{0.5}$: \sdFDev{} points against the device tagger (CI \sdFciDev{}) and \sdFSrv{} against the server (CI \sdFciSrv{}). At $\alpha=0.20$, the $F_{0.5}$ difference to the device tagger was \sdFDevHi{} points (CI \sdFciDevHi{}), while the over-correction rate changed by \sdOCDevHi{} points (CI \sdOCciDevHi{}).

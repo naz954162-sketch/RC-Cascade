@@ -1,0 +1,137 @@
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{mathptmx}
+\DeclareSymbolFont{cmupgreek}{OT1}{cmr}{m}{n}
+\DeclareMathSymbol{\Gamma}{\mathalpha}{cmupgreek}{"00}
+\DeclareMathSymbol{\Delta}{\mathalpha}{cmupgreek}{"01}
+\DeclareMathSymbol{\Theta}{\mathalpha}{cmupgreek}{"02}
+\DeclareMathSymbol{\Lambda}{\mathalpha}{cmupgreek}{"03}
+\DeclareMathSymbol{\Pi}{\mathalpha}{cmupgreek}{"05}
+\DeclareMathSymbol{\Sigma}{\mathalpha}{cmupgreek}{"06}
+\DeclareMathSymbol{\Phi}{\mathalpha}{cmupgreek}{"08}
+\DeclareMathSymbol{\Omega}{\mathalpha}{cmupgreek}{"0A}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\renewcommand{\sfdefault}{ptm}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{etoolbox}
+\ExplSyntaxOn
+\cs_set:Npn \__make_fig_caption:nn #1#2
+{
+  \l_fig_align_tl
+  \skip_vertical:N \l_fig_abovecap_skip
+  \setbox\cascaptionbox=\hbox{\small\textbf{\color{scolor}#1:}~#2}
+  \ifdim\wd\cascaptionbox<\linewidth\relax
+    \parbox{\linewidth}{\unskip\ignorespaces\hfil\small\textbf{\color{scolor}#1:}~#2\hfil\par}
+  \else
+    \parbox{\linewidth}{\rightskip=0pt\unskip\ignorespaces\small\textbf{\color{scolor}#1:}~#2\par}
+  \fi
+  \skip_vertical:N \l_fig_belowcap_skip
+}
+\ExplSyntaxOff
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx,xcolor,booktabs,multirow,siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[nohelvet]{figures4papers}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,fit,backgrounds,calc}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{statistics,colormaps}
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{proposition}{Proposition}{Propositions}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\qedsymbol}{}
+\input{generated/numbers.tex}
+\IfFileExists{generated/rev_numbers.tex}{\input{generated/rev_numbers.tex}}{}
+\providecommand{\hl}[1]{#1}
+\newcommand{\todo}{\textit{[pending]}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Risk-controlled edge--cloud Arabic error correction}
+\shortauthors{L. A. Alhamdan et~al.}
+
+\title [mode = title]{Risk-Controlled Edge--Cloud Cascading for Arabic Grammatical Error Correction with Calibrated On-Device Edit Tagging}
+
+\author[1]{Lulua A. Alhamdan}
+\ead{laalhamdan@imamu.edu.sa}
+\affiliation[1]{organization={Information Systems Department, College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University (IMSIU)},
+    city={Riyadh},
+    country={Saudi Arabia}}
+
+\author[2]{Reham Alsabet}
+\ead{ralsabet@psu.edu.sa}
+\affiliation[2]{organization={Department of Computer and Information Sciences, Automated Systems and Computing Lab (ASCL), Prince Sultan University},
+    city={Riyadh},
+    country={Saudi Arabia}}
+
+\author[3]{Huma Naaz}
+\cormark[1]
+\ead{naz954162@gmail.com}
+\affiliation[3]{organization={SDAIA-KFUPM Joint Research Center for Artificial Intelligence, King Fahd University of Petroleum and Minerals},
+    city={Dhahran},
+    country={Saudi Arabia}}
+
+\author[4]{Hend Aldahmash}
+\ead{h.bindahmash@psau.edu.sa}
+\affiliation[4]{organization={Department of Information Systems, College of Computer Engineering and Sciences, Prince Sattam bin Abdulaziz University},
+    city={Al-Kharj},
+    postcode={16273},
+    country={Saudi Arabia}}
+
+\author[5]{Hissa Alsaif}
+\ead{halsaif@su.edu.sa}
+\affiliation[5]{organization={Department of Information Systems, College of Computing and Information Technology, Shaqra University},
+    city={Shaqra},
+    country={Saudi Arabia}}
+
+\author[6]{Afnan Almegren}
+\ead{amalmegren@pnu.edu.sa}
+\affiliation[6]{organization={Department of Applied Linguistics, College of Languages, Princess Nourah bint Abdulrahman University},
+    addressline={P.O. Box 84428},
+    city={Riyadh},
+    postcode={11671},
+    country={Saudi Arabia}}
+
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+On-device grammatical error correction keeps text private, but compact quantized models over-correct: they change words that were already right. Offloading uncertain sentences to a server costs latency and exposes text, and existing cascades set their thresholds without a guarantee on either rate. We present RC-Cascade for Arabic, in which an INT8 edit tagger on one CPU thread defers uncertain segments \hl{over HTTPS} to a state-of-the-art server tagger. Two thresholds on one edit confidence decide \hl{what is offloaded} and which edits are applied. Conformal risk control fits them in sequence on the composed system, which bounds the expected per-document over-correction rate by $\alpha$ and the expected offloaded \hl{byte} share by $\beta$; a Hoeffding--Bentkus variant holds with probability $1-\delta$. On the official QALB test sets, the mean realized rate over \nRep{} calibration re-splits was \voCrcTen{} at $\alpha=0.10$\hl{, and with 25 calibration documents a heuristic cascade exceeded its target in \csHeuTwentyFiveAbove{}\% of draws against \csHbTwentyFiveAbove{}\% for the high-probability variant. With \toLbBThirtyBy{}\% of the bytes offloaded at $\alpha=0.20$, an edit-type-aware gate and a learned deferral ranking reached an M2 $F_{0.5}$ of \toLbBThirtyMf{} while over-correcting \toLbBThirtyOc{}\% of a document's segments, against \ocDevArg{}\% for the ungated device tagger. The deployed pipeline reproduced the offline outputs over TLS.}
+\end{abstract}
+
+
+\begin{keywords}
+Grammatical error correction \sep Arabic \sep Edge--cloud cascade \sep Conformal risk control \sep Post-training quantization
+\end{keywords}
+
+\maketitle
+
+\input{sections/intro.tex}
+\input{sections/related.tex}
+\input{sections/method.tex}
+\input{sections/implementation.tex}
+\input{sections/setup.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+
+
+
+\section*{Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.\\
+\textbf{Competing interests.} The authors declare no competing interests.\\
+\textbf{Ethics approval and consent.} Not applicable.\\
+\textbf{Data Availability.} The QALB-2014 and QALB-2015 corpora (release 0.9.1) are available from their distributors for research use under the QALB licence \cite{Mohit_2014,Rozovskaya_2015}, which does not permit redistribution; they are therefore not shared with this article. The official train, development and test splits were used unchanged, and the document identifiers of the development-set partition into $\mathcal{F}$, $\mathcal{C}_1$ and $\mathcal{C}_2$ are provided with the code. The SWEET checkpoints used as the server tier are publicly released by their authors under the MIT licence \cite{Alhafni_2025}.\\
+\textbf{Code availability.} \hl{The source code, the calibration scripts, the edge--cloud deployment kit with the ARM and Android benchmark, and the per-seed result files are publicly available at [GitHub URL] and archived on Zenodo (DOI: [Zenodo DOI]) under the MIT licence.}
+
+
+\bibliographystyle{model1-num-names}
+\bibliography{refs}
+
+\end{document}

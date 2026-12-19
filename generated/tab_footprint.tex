@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Memory and start-up footprint of the two tiers (one process per configuration).}\label{tab:footprint}
+\footnotesize
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Configuration & Threads & Model file (MB) & Resident after load (MB) & Peak resident (MB) & Cold start (s) \\
+\midrule
+Device runtime only (no model) & 1 & -- & 58 & 58 & 0.08 \\
+Device, INT8, BiGRU head (deployed) & 1 & 12.7 & 88 & 92 & 0.17 \\
+Device, INT8, linear head & 1 & 11.6 & 85 & 90 & 0.09 \\
+Device, FP32, BiGRU head & 1 & 46.7 & 127 & 148 & 0.14 \\
+Server, SWEET, PyTorch FP32 & 2 & 1027.8 & 770 & 1644 & 26.49 \\
+\bottomrule
+\end{tabular}
+\end{table*}

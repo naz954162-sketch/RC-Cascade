@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Capability comparison with the closest prior work.}\label{tab:rwqual}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l l l c c c c c c l@{}}
+\toprule
+Ref. & Venue & Technique & Arabic & CPU/edge & Calibrated & OC bound & Offload & Quantized & Key limitation \\
+ & & & & latency & confidence & (stated $\alpha$) & budget & deployment & \\
+\midrule
+\cite{Alhafni_2025} & ACL 2025 & Data-derived edit tagging & $\checkmark$ & $\circ$ & $\times$ & $\times$ & $\times$ & $\times$ & No OC control \\
+\cite{Jeddi_2026} & DATE 2026 & Quantized-GNN recalibration & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & Not a correction task \\
+\cite{Goto_2026} & BEA 2026 & Edit-level voting & $\times$ & $\times$ & $\times$ & $\circ$ & $\times$ & $\times$ & No stated bound \\
+\cite{Park_2025} & EMNLP 2025 & LLM post-correction & $\times$ & $\times$ & $\times$ & $\circ$ & $\times$ & $\times$ & Several LLM calls \\
+\cite{Gupta_2024} & ICLR 2024 & LM cascade deferral & $\times$ & $\circ$ & $\circ$ & $\times$ & $\circ$ & $\times$ & Empirical thresholds \\
+\cite{Chen_2024} & TMLR 2024 & LLM API cascade & $\times$ & $\times$ & $\times$ & $\times$ & $\circ$ & $\times$ & No rate guarantee \\
+\cite{Rabanser_2025} & NeurIPS 2025 & Confidence-tuned deferral & $\times$ & $\circ$ & $\checkmark$ & $\times$ & $\circ$ & $\times$ & No error or deferral guarantee \\
+\cite{Mohri_2024} & ICML 2024 & Conformal claim filtering & $\times$ & $\times$ & $\checkmark$ & $\circ$ & $\times$ & $\times$ & Claims not edits; no deferral \\
+\cite{Jung_2025} & ICLR 2025 & Guaranteed judge cascade & $\times$ & $\times$ & $\checkmark$ & $\circ$ & $\circ$ & $\times$ & Label-level risk; no offload budget \\
+\cite{Alhafni_2023} & EMNLP 2023 & AraBART+Morph+GED & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & GPU-scale seq2seq \\
+\cite{Mahmoud_2025} & JKSU-CIS 2025 & Multi-task seq2seq & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & Server-side only \\
+\cite{Kwon_2023} & ArabicNLP 2023 & LLM prompting, seq2edit & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & LLMs over-correct \\
+\cite{Qorib_2023} & EMNLP 2023 & Edit quality estimation & $\times$ & $\times$ & $\circ$ & $\times$ & $\times$ & $\times$ & No risk target; server-scale models \\
+\cite{LauferGoldshtein_2023} & ICLR 2023 & Pareto testing of configurations & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\times$ & No device--server split \\
+\cite{Overman_2025} & NeurIPS 2025 & CRC model arbitration & $\times$ & $\times$ & $\checkmark$ & $\circ$ & $\circ$ & $\times$ & Multiple choice; no edit-level risk \\
+\cite{Ge_2022} & EMNLP 2022 & Int8 seq2seq & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & Applies every edit \\
+\cite{Li_2021} & ACL 2021 & Token-level early exit & $\times$ & $\checkmark$ & $\circ$ & $\times$ & $\times$ & $\times$ & No error-rate guarantee \\
+RC-Cascade & -- & Risk-controlled cascade & $\checkmark$ & $\circ$ & $\circ$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Exchangeability; CPU only \\
+\bottomrule
+\end{tabular}}
+\end{table*}

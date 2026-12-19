@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{\hl{Gate selection with few calibration documents ($\alpha=0.10$, $\beta=0.20$, 200 re-splits for each of five seeds; word $F_{0.5}$ on QALB-2014 test at the selected threshold).}}\label{tab:calsize}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}c l c c c@{}}
+\toprule
+$n_2$ & Gate rule & Mean $L$ & Draws $L>\alpha$ (\%) & Word $F_{0.5}$ (\%) \\
+\midrule
+25 & Heuristic (empirical) & 0.111 & 53.6 & 60.0 \\
+ & CRC & 0.078 & 29.2 & 55.3 \\
+ & RCPS-HB ($\delta=0.1$) & 0.023 & 1.6 & 34.1 \\
+\midrule
+50 & Heuristic (empirical) & 0.101 & 46.0 & 59.9 \\
+ & CRC & 0.084 & 29.7 & 58.3 \\
+ & RCPS-HB ($\delta=0.1$) & 0.030 & 0.6 & 44.1 \\
+\midrule
+100 & Heuristic (empirical) & 0.099 & 49.1 & 60.1 \\
+ & CRC & 0.091 & 37.9 & 59.4 \\
+ & RCPS-HB ($\delta=0.1$) & 0.045 & 1.2 & 52.2 \\
+\midrule
+255 & Heuristic (empirical) & 0.097 & 46.0 & 60.2 \\
+ & CRC & 0.093 & 38.3 & 59.9 \\
+ & RCPS-HB ($\delta=0.1$) & 0.061 & 0.9 & 56.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Results reported by prior Arabic GEC work (values as published).}\label{tab:rwquant}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l l l l r r r r l@{}}
+\toprule
+Ref. & System & Test set & Protocol & $P$ & $R$ & $F_{0.5}$ & $F_1$ & Reported cost \\
+\midrule
+\cite{Alhafni_2025} & A'2023 Seq2Seq++ (reported) & QALB-2014 test & official split; M2; A100 & 84.2 & 65.4 & 79.6 & 73.6 & 218.5 s (dev set; A100) \\
+\cite{Alhafni_2025} & SWEET2 NoPnx + SWEET Pnx & QALB-2014 test & official split; M2; A100 & 84.5 & 67.7 & 80.5 & 75.2 & 34.8 s (dev set; A100) \\
+\cite{Alhafni_2023} & AraBART & QALB-2014 test & official split; M2; GPU & 84.0 & 64.7 & 79.3 & 73.1 & -- \\
+\cite{Alhafni_2023} & AraBART & QALB-2015 L2 test & official split; M2; GPU & 69.6 & 43.5 & 62.1 & 53.5 & -- \\
+\cite{Alhafni_2023} & AraBART+Morph+GED43 & QALB-2014 test & official split; M2; GPU & 83.9 & 65.7 & 79.5 & 73.7 & -- \\
+\cite{Kwon_2023} & GECToR-style (ARBERTv2) & QALB-2014 test & official split; M2; 3 seeds & 73.9 & 48.3 & 66.8 & 58.4 & -- \\
+\cite{Kwon_2023} & GPT-4 5-shot & QALB-2014 test & official split; M2; API & 69.5 & 62.0 & 67.8 & 65.5 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

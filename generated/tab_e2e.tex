@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{\hl{End-to-end edge--cloud measurement on QALB-2014 test (968 documents; $\alpha=0.20$, offload budget per row; $^\ast$learned ranking and type-aware gate; n/m: not measurable on a virtual machine).}}\label{tab:e2e}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}l l c c c c c c c c@{}}
+\toprule
+ & & RTT & \multicolumn{3}{c}{Per-segment latency, p50 / p95 (ms)} & Document & Peak & Sent / recv. & Energy \\
+\cmidrule(lr){4-6}
+Edge device & Link & p50 (ms) & local & deferred & all & p50 (ms) & RSS (MB) & per doc. (kB) & per seg. (mJ) \\
+\midrule
+Xeon VM, 1 thread; $\beta=0.20$ seg. & Loopback TLS & 0.01 & 0.95 / 3.52 & 252 / 307 & 1.02 / 247.0 & 5.4 & 113 & 0.17 / 0.21 & n/m \\
+Xeon VM, 1 thread; $\beta=0.30$ bytes$^\ast$ & Loopback TLS & 0.02 & 1.33 / 4.10 & 200 / 344 & 1.63 / 250.8 & 11.1 & 116 & 0.22 / 0.26 & n/m \\
+Arm64 cloud VM (Neoverse), 1 thread & Internet & \todo & \todo & \todo & \todo & \todo & \todo & \todo & \todo \\
+Raspberry Pi [model], 1 thread & Wi-Fi & \todo & \todo & \todo & \todo & \todo & \todo & \todo & \todo \\
+Android phone [model], 1 thread & LTE/5G & \todo & \todo & \todo & \todo & \todo & \todo & \todo & \todo \\
+\bottomrule
+\end{tabular}
+\end{table*}

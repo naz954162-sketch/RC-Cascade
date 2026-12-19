@@ -1,0 +1,5 @@
+system punct delete morph replace
+Device~tagger~(argmax) 0.40983 0.444744 0.500759 0.0307692
+RC-Cascade~($\alpha$=0.05) 0.118519 0.192453 0.262901 0.0307692
+RC-Cascade~($\alpha$=0.10) 0.170932 0.254268 0.312446 0.0461538
+Server~tagger~(argmax) 0.567141 0.479784 0.728751 0.358974

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Ablation at $\alpha=0.10$, $\beta=0.20$ on the design documents $\mathcal{F}$ ($\Delta$: paired over seeds).}\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+Variant & Seeds & $F_{0.5}$ (\%) & $\Delta F_{0.5}$ & OC$_\mathrm{doc}$ (\%) & $\Delta$OC & $\pi$ (\%) \\
+\midrule
+Full RC-Cascade & 5 & 60.1$\pm$1.5 & -- & 6.0$\pm$0.9 & -- & 9.1$\pm$1.3 \\
+w/o finite-sample correction & 5 & 60.5$\pm$1.4 & +0.4 & 6.4$\pm$1.0 & +0.4 & 9.1$\pm$1.3 \\
+w/o deferral (device only) & 5 & 49.4$\pm$0.5 & -10.6 & 3.6$\pm$0.8 & -2.4 & 0.0$\pm$0.0 \\
+w/o BiGRU head (linear) & 1 & 61.5 & -0.2 & 6.6 & -0.2 & 9.4 \\
+w/o INT8 (FP32 device) & 5 & 60.1$\pm$1.2 & -0.0 & 5.6$\pm$0.9 & -0.4 & 8.6$\pm$1.1 \\
+w/o edit gate ($\lambda$=0) & 5 & 68.1$\pm$0.5 & +8.0 & 32.0$\pm$1.0 & +26.0 & 9.1$\pm$1.3 \\
+\midrule
++ temperature scaling & 5 & 60.0$\pm$1.0 & -0.1 & 6.0$\pm$0.8 & -0.0 & 8.8$\pm$0.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

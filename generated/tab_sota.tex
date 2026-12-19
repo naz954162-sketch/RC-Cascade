@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison on QALB-2014 test (mean$\pm$sd over device seeds, \%; B5 uses $\alpha=0.10$, $\beta=0.20$; $\mathbb{E}[t]$ at zero RTT).}\label{tab:sota}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l l l c c c c c c c c c c@{}}
+\toprule
+ & & & \multicolumn{4}{c}{Word-level edits} & \multicolumn{2}{c}{Offload} & \multicolumn{3}{c}{Official M2 (documents)} & Latency \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}
+Based on & System & Tier & $P$ & $R$ & $F_{0.5}$ & OC$_\mathrm{doc}$ & $\pi$ & bytes & $P$ & $R$ & $F_{0.5}$ & $\mathbb{E}[t]$ (ms) \\
+\midrule
+\cite{Alhafni_2025} & Device tagger (B1) & device & 73.3$\pm$0.2 & 46.8$\pm$1.2 & 65.8$\pm$0.5 & 29.3$\pm$1.6 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 80.2$\pm$0.3 & 47.0$\pm$1.2 & 70.3$\pm$0.6 & 0.88 \\
+\cite{Alhafni_2025} & SWEET server (B2) & server & 77.6 & 65.3 & 74.8 & 32.1 & 100.0 & 100.0 & 84.1 & 67.0 & 80.0 & 132.43 \\
+\cite{Gupta_2024} & Heuristic cascade (B5) & dev.+srv. & 89.2$\pm$0.6 & 26.1$\pm$1.3 & 60.1$\pm$1.1 & 5.7$\pm$1.0 & 8.5$\pm$0.8 & 23.1$\pm$1.6 & 79.8$\pm$0.6 & 21.7$\pm$1.3 & 52.0$\pm$1.7 & 12.1 \\
+\cite{Omelianchuk_2020} & GECToR-style tagger (B3) & device & 73.1 & 40.2 & 62.8 & 29.8 & 0.0 & 0.0 & 75.8 & 39.3 & 63.9 & -- \\
+\cite{Omelianchuk_2020} & Fixed confidence gate (B4) & device & 79.5$\pm$1.1 & 42.0$\pm$1.0 & 67.4$\pm$0.5 & 22.8$\pm$0.8 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 82.4$\pm$0.2 & 39.8$\pm$1.2 & 67.9$\pm$0.7 & 0.88 \\
+\midrule
+-- & RC-Cascade: $\alpha$=0.20, no deferral (B6) & device & 86.4$\pm$0.7 & 25.8$\pm$1.6 & 58.7$\pm$1.4 & 7.2$\pm$1.0 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 78.6$\pm$1.1 & 21.4$\pm$1.9 & 51.2$\pm$2.5 & 0.9 \\
+-- & RC-Cascade: $\alpha$=0.10, $\beta$=0.20 & dev.+srv. & 89.5$\pm$0.6 & 25.7$\pm$1.2 & 59.7$\pm$1.1 & 5.5$\pm$1.0 & 8.5$\pm$0.8 & 23.1$\pm$1.6 & 79.5$\pm$0.7 & 21.2$\pm$1.2 & 51.3$\pm$1.6 & 12.1 \\
+-- & RC-Cascade: $\alpha$=0.20, $\beta$=0.20 & dev.+srv. & 85.9$\pm$0.9 & 33.8$\pm$1.3 & 65.6$\pm$0.8 & 10.8$\pm$1.6 & 8.5$\pm$0.8 & 23.1$\pm$1.6 & 82.5$\pm$0.4 & 30.4$\pm$1.6 & 61.4$\pm$1.4 & 12.1 \\
+-- & RC-Cascade: $\alpha$=0.10, $\beta$=0.50 & dev.+srv. & 89.2$\pm$0.5 & 37.5$\pm$0.7 & 69.9$\pm$0.4 & 8.6$\pm$0.7 & 24.0$\pm$1.4 & 58.9$\pm$2.5 & 85.5$\pm$0.3 & 33.6$\pm$0.9 & 65.4$\pm$0.7 & 32.7 \\
+-- & RC-Cascade: $\alpha$=0.20, $\beta$=0.50 & dev.+srv. & 84.6$\pm$1.0 & 46.4$\pm$1.3 & 72.6$\pm$0.5 & 17.2$\pm$2.0 & 24.0$\pm$1.4 & 58.9$\pm$2.5 & 85.8$\pm$0.2 & 44.3$\pm$1.7 & 72.3$\pm$0.9 & 32.7 \\
+-- & RC-Cascade: RCPS-HB, $\alpha$=0.20, $\beta$=0.20 & dev.+srv. & 87.0$\pm$0.5 & 31.2$\pm$0.8 & 64.1$\pm$0.6 & 9.0$\pm$1.0 & 8.5$\pm$0.8 & 23.1$\pm$1.6 & 81.8$\pm$0.3 & 27.3$\pm$1.0 & 58.5$\pm$1.0 & 12.1 \\
+-- & RC-Cascade: Pareto testing, $\alpha$=0.20, $\beta$=0.20 & dev.+srv. & 86.9$\pm$1.4 & 30.2$\pm$1.2 & 63.2$\pm$1.1 & 8.9$\pm$1.6 & 8.5$\pm$0.8 & 23.1$\pm$1.6 & 81.2$\pm$0.8 & 26.4$\pm$1.4 & 57.4$\pm$1.4 & 12.1 \\
+-- & RC-Cascade: byte budget, $\alpha$=0.20, $\beta$=0.20 & dev.+srv. & 85.9$\pm$0.8 & 32.7$\pm$1.1 & 64.8$\pm$0.7 & 10.4$\pm$1.4 & 7.4$\pm$0.8 & 20.4$\pm$1.6 & -- & -- & -- & 10.7 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,348 @@
+\begin{thebibliography}{34}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Inproceedings
+\bibitem[{Mohit et~al.(2014)Mohit, Rozovskaya, Habash, Zaghouani, and
+  Obeid}]{Mohit_2014}
+\bibinfo{author}{B.~Mohit}, \bibinfo{author}{A.~Rozovskaya},
+  \bibinfo{author}{N.~Habash}, \bibinfo{author}{W.~Zaghouani},
+  \bibinfo{author}{O.~Obeid},
+\newblock \bibinfo{title}{The first {QALB} shared task on automatic text
+  correction for {Arabic}},
+\newblock in: \bibinfo{booktitle}{Proceedings of the EMNLP 2014 Workshop on
+  Arabic Natural Language Processing (ANLP)}, \bibinfo{year}{2014}, pp.
+  \bibinfo{pages}{39--47}. \DOIprefix\doi{10.3115/v1/w14-3605}.
+%Type = Article
+\bibitem[{Xiao et~al.(2026)Xiao, Huang, Chen, and Tian}]{Xiao_2026}
+\bibinfo{author}{J.~Xiao}, \bibinfo{author}{Q.~Huang},
+  \bibinfo{author}{X.~Chen}, \bibinfo{author}{C.~Tian},
+\newblock \bibinfo{title}{Understanding large language models in your pockets:
+  Performance study on {COTS} mobile devices},
+\newblock \bibinfo{journal}{IEEE Transactions on Mobile Computing}
+  \bibinfo{volume}{25} (\bibinfo{year}{2026}) \bibinfo{pages}{13077--13094}.
+%Type = Inproceedings
+\bibitem[{Alhafni and Habash(2025)}]{Alhafni_2025}
+\bibinfo{author}{B.~Alhafni}, \bibinfo{author}{N.~Habash},
+\newblock \bibinfo{title}{Enhancing text editing for grammatical error
+  correction: {Arabic} as a case study},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 63rd Annual Meeting of the
+  Association for Computational Linguistics (Volume 1: Long Papers)},
+  \bibinfo{year}{2025}, pp. \bibinfo{pages}{17892--17914}.
+  \DOIprefix\doi{10.18653/v1/2025.acl-long.875}.
+%Type = Article
+\bibitem[{Bryant et~al.(2023)Bryant, Yuan, Qorib, Cao, Ng, and
+  Briscoe}]{Bryant_2023}
+\bibinfo{author}{C.~Bryant}, \bibinfo{author}{Z.~Yuan}, \bibinfo{author}{M.~R.
+  Qorib}, \bibinfo{author}{H.~Cao}, \bibinfo{author}{H.~T. Ng},
+  \bibinfo{author}{T.~Briscoe},
+\newblock \bibinfo{title}{Grammatical error correction: A survey of the state
+  of the art},
+\newblock \bibinfo{journal}{Computational Linguistics} \bibinfo{volume}{49}
+  (\bibinfo{year}{2023}) \bibinfo{pages}{643--701}.
+%Type = Inproceedings
+\bibitem[{Jeddi and Nunez-Yanez(2026)}]{Jeddi_2026}
+\bibinfo{author}{H.~M. Jeddi}, \bibinfo{author}{J.~Nunez-Yanez},
+\newblock \bibinfo{title}{Improving reliability in quantized graph neural
+  networks with node-wise entropy-driven temperature scaling},
+\newblock in: \bibinfo{booktitle}{2026 Design, Automation \& Test in Europe
+  Conference (DATE)}, \bibinfo{year}{2026}, pp. \bibinfo{pages}{1--7}.
+  \DOIprefix\doi{10.23919/date69613.2026.11539433}.
+%Type = Inproceedings
+\bibitem[{Goto et~al.(2026)Goto, Sakai, and Watanabe}]{Goto_2026}
+\bibinfo{author}{T.~Goto}, \bibinfo{author}{Y.~Sakai},
+  \bibinfo{author}{T.~Watanabe},
+\newblock \bibinfo{title}{Edit-level majority voting mitigates over-correction
+  in {LLM}-based grammatical error correction},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 21st Workshop on
+  Innovative Use of NLP for Building Educational Applications (BEA 2026)},
+  \bibinfo{year}{2026}, pp. \bibinfo{pages}{899--913}.
+  \DOIprefix\doi{10.18653/v1/2026.bea-1.60}.
+%Type = Inproceedings
+\bibitem[{Park et~al.(2025)Park, Do, and Lee}]{Park_2025}
+\bibinfo{author}{T.~Park}, \bibinfo{author}{H.~Do}, \bibinfo{author}{G.~Lee},
+\newblock \bibinfo{title}{Leveraging what’s overfixed: Post-correction via
+  {LLM} grammatical error overcorrection},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 2025 Conference on
+  Empirical Methods in Natural Language Processing}, \bibinfo{year}{2025}, pp.
+  \bibinfo{pages}{28183--28195}.
+  \DOIprefix\doi{10.18653/v1/2025.emnlp-main.1431}.
+%Type = Inproceedings
+\bibitem[{Gupta et~al.(2024)Gupta, Narasimhan, Jitkrittum, Rawat, Menon, and
+  Kumar}]{Gupta_2024}
+\bibinfo{author}{N.~Gupta}, \bibinfo{author}{H.~Narasimhan},
+  \bibinfo{author}{W.~Jitkrittum}, \bibinfo{author}{A.~S. Rawat},
+  \bibinfo{author}{A.~K. Menon}, \bibinfo{author}{S.~Kumar},
+\newblock \bibinfo{title}{Language model cascades: Token-level uncertainty and
+  beyond},
+\newblock in: \bibinfo{booktitle}{The Twelfth International Conference on
+  Learning Representations (ICLR)}, \bibinfo{year}{2024}. \URLprefix
+  \url{https://proceedings.iclr.cc/paper_files/paper/2024/file/11f5520daf9132775e8604e89f53925a-Paper-Conference.pdf}.
+%Type = Article
+\bibitem[{Chen et~al.(2024)Chen, Zaharia, and Zou}]{Chen_2024}
+\bibinfo{author}{L.~Chen}, \bibinfo{author}{M.~Zaharia},
+  \bibinfo{author}{J.~Zou},
+\newblock \bibinfo{title}{{FrugalGPT}: How to use large language models while
+  reducing cost and improving performance},
+\newblock \bibinfo{journal}{Transactions on Machine Learning Research}
+  (\bibinfo{year}{2024}).
+  \bibinfo{note}{\url{https://openreview.net/forum?id=cSimKw5p6R}}.
+%Type = Inproceedings
+\bibitem[{Rabanser et~al.(2025)Rabanser, Rauschmayr, Kulshrestha, Poklukar,
+  Jitkrittum, Augenstein, Wang, and Tombari}]{Rabanser_2025}
+\bibinfo{author}{S.~Rabanser}, \bibinfo{author}{N.~Rauschmayr},
+  \bibinfo{author}{A.~Kulshrestha}, \bibinfo{author}{P.~Poklukar},
+  \bibinfo{author}{W.~Jitkrittum}, \bibinfo{author}{S.~Augenstein},
+  \bibinfo{author}{C.~Wang}, \bibinfo{author}{F.~Tombari},
+\newblock \bibinfo{title}{Gatekeeper: Improving model cascades through
+  confidence tuning},
+\newblock in: \bibinfo{booktitle}{Advances in Neural Information Processing
+  Systems 38 (NeurIPS)}, \bibinfo{year}{2025}. \URLprefix
+  \url{https://neurips.cc/virtual/2025/poster/116238}.
+%Type = Inproceedings
+\bibitem[{Angelopoulos et~al.(2024)Angelopoulos, Bates, Fisch, Lei, and
+  Schuster}]{Angelopoulos_2024crc}
+\bibinfo{author}{A.~N. Angelopoulos}, \bibinfo{author}{S.~Bates},
+  \bibinfo{author}{A.~Fisch}, \bibinfo{author}{L.~Lei},
+  \bibinfo{author}{T.~Schuster},
+\newblock \bibinfo{title}{Conformal risk control},
+\newblock in: \bibinfo{booktitle}{The Twelfth International Conference on
+  Learning Representations (ICLR)}, \bibinfo{year}{2024}. \URLprefix
+  \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html}.
+%Type = Article
+\bibitem[{Bates et~al.(2021)Bates, Angelopoulos, Lei, Malik, and
+  Jordan}]{Bates_2021}
+\bibinfo{author}{S.~Bates}, \bibinfo{author}{A.~Angelopoulos},
+  \bibinfo{author}{L.~Lei}, \bibinfo{author}{J.~Malik},
+  \bibinfo{author}{M.~Jordan},
+\newblock \bibinfo{title}{Distribution-free, risk-controlling prediction sets},
+\newblock \bibinfo{journal}{Journal of the ACM} \bibinfo{volume}{68}
+  (\bibinfo{year}{2021}) \bibinfo{pages}{1--34}.
+%Type = Inproceedings
+\bibitem[{Mohri and Hashimoto(2024)}]{Mohri_2024}
+\bibinfo{author}{C.~Mohri}, \bibinfo{author}{T.~Hashimoto},
+\newblock \bibinfo{title}{Language models with conformal factuality
+  guarantees},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 41st International
+  Conference on Machine Learning (ICML)}, volume \bibinfo{volume}{235} of
+  \textit{\bibinfo{series}{Proceedings of Machine Learning Research}},
+  \bibinfo{year}{2024}, pp. \bibinfo{pages}{36029--36047}. \URLprefix
+  \url{https://proceedings.mlr.press/v235/mohri24a.html}.
+%Type = Inproceedings
+\bibitem[{Jung et~al.(2025)Jung, Brahman, and Choi}]{Jung_2025}
+\bibinfo{author}{J.~Jung}, \bibinfo{author}{F.~Brahman},
+  \bibinfo{author}{Y.~Choi},
+\newblock \bibinfo{title}{Trust or escalate: {LLM} judges with provable
+  guarantees for human agreement},
+\newblock in: \bibinfo{booktitle}{The Thirteenth International Conference on
+  Learning Representations (ICLR)}, \bibinfo{year}{2025}. \URLprefix
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/08dabd5345b37fffcbe335bd578b15a0-Abstract-Conference.html}.
+%Type = Inproceedings
+\bibitem[{Rozovskaya et~al.(2015)Rozovskaya, Bouamor, Habash, Zaghouani, Obeid,
+  and Mohit}]{Rozovskaya_2015}
+\bibinfo{author}{A.~Rozovskaya}, \bibinfo{author}{H.~Bouamor},
+  \bibinfo{author}{N.~Habash}, \bibinfo{author}{W.~Zaghouani},
+  \bibinfo{author}{O.~Obeid}, \bibinfo{author}{B.~Mohit},
+\newblock \bibinfo{title}{The second {QALB} shared task on automatic text
+  correction for {Arabic}},
+\newblock in: \bibinfo{booktitle}{Proceedings of the Second Workshop on Arabic
+  Natural Language Processing}, \bibinfo{year}{2015}, pp.
+  \bibinfo{pages}{26--35}. \DOIprefix\doi{10.18653/v1/w15-3204}.
+%Type = Inproceedings
+\bibitem[{Alhafni et~al.(2023)Alhafni, Inoue, Khairallah, and
+  Habash}]{Alhafni_2023}
+\bibinfo{author}{B.~Alhafni}, \bibinfo{author}{G.~Inoue},
+  \bibinfo{author}{C.~Khairallah}, \bibinfo{author}{N.~Habash},
+\newblock \bibinfo{title}{Advancements in {Arabic} grammatical error detection
+  and correction: An empirical investigation},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 2023 Conference on
+  Empirical Methods in Natural Language Processing}, \bibinfo{year}{2023}, pp.
+  \bibinfo{pages}{6430--6448}. \DOIprefix\doi{10.18653/v1/2023.emnlp-main.396}.
+%Type = Article
+\bibitem[{Mahmoud et~al.(2025)Mahmoud, Zappatore, Kryvinska, Abdalsalam,
+  Alfatemi, and Solyman}]{Mahmoud_2025}
+\bibinfo{author}{Z.~Mahmoud}, \bibinfo{author}{M.~Zappatore},
+  \bibinfo{author}{N.~Kryvinska}, \bibinfo{author}{M.~Abdalsalam},
+  \bibinfo{author}{A.~Alfatemi}, \bibinfo{author}{A.~Solyman},
+\newblock \bibinfo{title}{{MTAGEC}: Multi-task {Arabic} grammatical error
+  correction as a sequence generation with synthetic data},
+\newblock \bibinfo{journal}{Journal of King Saud University Computer and
+  Information Sciences} \bibinfo{volume}{38} (\bibinfo{year}{2025})
+  \bibinfo{pages}{35}.
+%Type = Article
+\bibitem[{Alrehili and Alhothali(2025)}]{Alrehili_2025}
+\bibinfo{author}{A.~Alrehili}, \bibinfo{author}{A.~Alhothali},
+\newblock \bibinfo{title}{{Tibyan} corpus: balanced and comprehensive error
+  coverage corpus using {ChatGPT} for {Arabic} grammatical error correction},
+\newblock \bibinfo{journal}{PeerJ Computer Science} \bibinfo{volume}{11}
+  (\bibinfo{year}{2025}) \bibinfo{pages}{e2724}.
+%Type = Inproceedings
+\bibitem[{Davis et~al.(2024)Davis, Caines, Andersen, Taslimipoor,
+  Yannakoudakis, Yuan, Bryant, Rei, and Buttery}]{Davis_2024}
+\bibinfo{author}{C.~Davis}, \bibinfo{author}{A.~Caines},
+  \bibinfo{author}{{\O}.~Andersen}, \bibinfo{author}{S.~Taslimipoor},
+  \bibinfo{author}{H.~Yannakoudakis}, \bibinfo{author}{Z.~Yuan},
+  \bibinfo{author}{C.~Bryant}, \bibinfo{author}{M.~Rei},
+  \bibinfo{author}{P.~Buttery},
+\newblock \bibinfo{title}{Prompting open-source and commercial language models
+  for grammatical error correction of {English} learner text},
+\newblock in: \bibinfo{booktitle}{Findings of the Association for Computational
+  Linguistics ACL 2024}, \bibinfo{year}{2024}, pp.
+  \bibinfo{pages}{11952--11967}.
+  \DOIprefix\doi{10.18653/v1/2024.findings-acl.711}.
+%Type = Inproceedings
+\bibitem[{Katinskaia and Yangarber(2024)}]{Katinskaia_2024}
+\bibinfo{author}{A.~Katinskaia}, \bibinfo{author}{R.~Yangarber},
+\newblock \bibinfo{title}{{GPT}-3.5 for grammatical error correction},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 2024 Joint International
+  Conference on Computational Linguistics, Language Resources and Evaluation
+  (LREC-COLING 2024)}, LREC-COLING, \bibinfo{year}{2024}, pp.
+  \bibinfo{pages}{7831--7843}. \URLprefix
+  \url{https://aclanthology.org/2024.lrec-main.692}.
+  \DOIprefix\doi{10.63317/3yoruwn5jgvk}.
+%Type = Inproceedings
+\bibitem[{Kwon et~al.(2023)Kwon, Bhatia, Nagoudi, and Abdul-Mageed}]{Kwon_2023}
+\bibinfo{author}{S.~Kwon}, \bibinfo{author}{G.~Bhatia},
+  \bibinfo{author}{E.~M.~B. Nagoudi}, \bibinfo{author}{M.~Abdul-Mageed},
+\newblock \bibinfo{title}{Beyond {English}: Evaluating {LLMs} for {Arabic}
+  grammatical error correction},
+\newblock in: \bibinfo{booktitle}{Proceedings of ArabicNLP 2023},
+  \bibinfo{year}{2023}, pp. \bibinfo{pages}{101--119}.
+  \DOIprefix\doi{10.18653/v1/2023.arabicnlp-1.9}.
+%Type = Inproceedings
+\bibitem[{Qorib and Ng(2023)}]{Qorib_2023}
+\bibinfo{author}{M.~R. Qorib}, \bibinfo{author}{H.~T. Ng},
+\newblock \bibinfo{title}{System combination via quality estimation for
+  grammatical error correction},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 2023 Conference on
+  Empirical Methods in Natural Language Processing (EMNLP)},
+  \bibinfo{year}{2023}, pp. \bibinfo{pages}{12746--12759}.
+  \DOIprefix\doi{10.18653/v1/2023.emnlp-main.785}.
+%Type = Article
+\bibitem[{Angelopoulos et~al.(2025)Angelopoulos, Bates, Candès, Jordan, and
+  Lei}]{Angelopoulos_2025}
+\bibinfo{author}{A.~N. Angelopoulos}, \bibinfo{author}{S.~Bates},
+  \bibinfo{author}{E.~J. Candès}, \bibinfo{author}{M.~I. Jordan},
+  \bibinfo{author}{L.~Lei},
+\newblock \bibinfo{title}{Learn then test: Calibrating predictive algorithms to
+  achieve risk control},
+\newblock \bibinfo{journal}{The Annals of Applied Statistics}
+  \bibinfo{volume}{19} (\bibinfo{year}{2025}) \bibinfo{pages}{1641--1662}.
+%Type = Inproceedings
+\bibitem[{Laufer-Goldshtein et~al.(2023)Laufer-Goldshtein, Fisch, Barzilay, and
+  Jaakkola}]{LauferGoldshtein_2023}
+\bibinfo{author}{B.~Laufer-Goldshtein}, \bibinfo{author}{A.~Fisch},
+  \bibinfo{author}{R.~Barzilay}, \bibinfo{author}{T.~Jaakkola},
+\newblock \bibinfo{title}{Efficiently controlling multiple risks with pareto
+  testing},
+\newblock in: \bibinfo{booktitle}{The Eleventh International Conference on
+  Learning Representations (ICLR)}, \bibinfo{year}{2023}. \URLprefix
+  \url{https://iclr.cc/virtual/2023/poster/10902}.
+%Type = Article
+\bibitem[{Angelopoulos and Bates(2023)}]{Angelopoulos_2023}
+\bibinfo{author}{A.~N. Angelopoulos}, \bibinfo{author}{S.~Bates},
+\newblock \bibinfo{title}{Conformal prediction: A gentle introduction},
+\newblock \bibinfo{journal}{Foundations and Trends® in Machine Learning}
+  \bibinfo{volume}{16} (\bibinfo{year}{2023}) \bibinfo{pages}{494--591}.
+%Type = Inproceedings
+\bibitem[{Overman and Bayati(2025)}]{Overman_2025}
+\bibinfo{author}{W.~Overman}, \bibinfo{author}{M.~Bayati},
+\newblock \bibinfo{title}{Conformal arbitrage: Risk-controlled balancing of
+  competing objectives in language models},
+\newblock in: \bibinfo{booktitle}{Advances in Neural Information Processing
+  Systems 38 (NeurIPS)}, \bibinfo{year}{2025}, pp.
+  \bibinfo{pages}{78334--78366}. \URLprefix
+  \url{https://papers.neurips.cc/paper_files/paper/2025/hash/65a655c5a267f678fd3e897e4137ef53-Abstract-Conference.html}.
+  \DOIprefix\doi{10.52202/085713-2364}.
+%Type = Article
+\bibitem[{Chitty-Venkata et~al.(2023)Chitty-Venkata, Mittal, Emani, Vishwanath,
+  and Somani}]{Chitty_Venkata_2023}
+\bibinfo{author}{K.~T. Chitty-Venkata}, \bibinfo{author}{S.~Mittal},
+  \bibinfo{author}{M.~Emani}, \bibinfo{author}{V.~Vishwanath},
+  \bibinfo{author}{A.~K. Somani},
+\newblock \bibinfo{title}{A survey of techniques for optimizing transformer
+  inference},
+\newblock \bibinfo{journal}{Journal of Systems Architecture}
+  \bibinfo{volume}{144} (\bibinfo{year}{2023}) \bibinfo{pages}{102990}.
+%Type = Article
+\bibitem[{Kim et~al.(2025)Kim, Yoon, Kang, Lim, Lee, Oh, and Seo}]{Kim_2025}
+\bibinfo{author}{J.-W. Kim}, \bibinfo{author}{S.-H. Yoon},
+  \bibinfo{author}{D.-K. Kang}, \bibinfo{author}{S.-W. Lim},
+  \bibinfo{author}{H.-B. Lee}, \bibinfo{author}{S.-M. Oh},
+  \bibinfo{author}{Y.-H. Seo},
+\newblock \bibinfo{title}{A new fixed-point simulation methodology for
+  on-device ai based on large language models},
+\newblock \bibinfo{journal}{Journal of Systems Architecture}
+  \bibinfo{volume}{168} (\bibinfo{year}{2025}) \bibinfo{pages}{103548}.
+%Type = Inproceedings
+\bibitem[{Ge et~al.(2022)Ge, Chen, and Wei}]{Ge_2022}
+\bibinfo{author}{T.~Ge}, \bibinfo{author}{S.-Q. Chen},
+  \bibinfo{author}{F.~Wei},
+\newblock \bibinfo{title}{{EdgeFormer}: A parameter-efficient transformer for
+  on-device {Seq2seq} generation},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 2022 Conference on
+  Empirical Methods in Natural Language Processing}, \bibinfo{year}{2022}, pp.
+  \bibinfo{pages}{10786--10798}.
+  \DOIprefix\doi{10.18653/v1/2022.emnlp-main.741}.
+%Type = Inproceedings
+\bibitem[{Li et~al.(2021)Li, Shao, Sun, Yan, Qiu, and Huang}]{Li_2021}
+\bibinfo{author}{X.~Li}, \bibinfo{author}{Y.~Shao}, \bibinfo{author}{T.~Sun},
+  \bibinfo{author}{H.~Yan}, \bibinfo{author}{X.~Qiu},
+  \bibinfo{author}{X.~Huang},
+\newblock \bibinfo{title}{Accelerating {BERT} inference for sequence labeling
+  via early-exit},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 59th Annual Meeting of the
+  Association for Computational Linguistics and the 11th International Joint
+  Conference on Natural Language Processing (Volume 1: Long Papers)},
+  \bibinfo{year}{2021}, pp. \bibinfo{pages}{189--199}.
+  \DOIprefix\doi{10.18653/v1/2021.acl-long.16}.
+%Type = Article
+\bibitem[{Choudhury et~al.(2024)Choudhury, Ghose, Islam, and
+  Yogita}]{Choudhury_2024}
+\bibinfo{author}{A.~Choudhury}, \bibinfo{author}{M.~Ghose},
+  \bibinfo{author}{A.~Islam}, \bibinfo{author}{Yogita},
+\newblock \bibinfo{title}{Machine learning-based computation offloading in
+  multi-access edge computing: A survey},
+\newblock \bibinfo{journal}{Journal of Systems Architecture}
+  \bibinfo{volume}{148} (\bibinfo{year}{2024}) \bibinfo{pages}{103090}.
+%Type = Inproceedings
+\bibitem[{Safaya et~al.(2020)Safaya, Abdullatif, and Yuret}]{Safaya_2020}
+\bibinfo{author}{A.~Safaya}, \bibinfo{author}{M.~Abdullatif},
+  \bibinfo{author}{D.~Yuret},
+\newblock \bibinfo{title}{Kuisail at semeval-2020 task 12: {BERT}-cnn for
+  offensive speech identification in social media},
+\newblock in: \bibinfo{booktitle}{Proceedings of the Fourteenth Workshop on
+  Semantic Evaluation}, \bibinfo{year}{2020}, pp. \bibinfo{pages}{2054--2059}.
+  \DOIprefix\doi{10.18653/v1/2020.semeval-1.271}.
+%Type = Inproceedings
+\bibitem[{Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger}]{Guo_2017}
+\bibinfo{author}{C.~Guo}, \bibinfo{author}{G.~Pleiss},
+  \bibinfo{author}{Y.~Sun}, \bibinfo{author}{K.~Q. Weinberger},
+\newblock \bibinfo{title}{On calibration of modern neural networks},
+\newblock in: \bibinfo{booktitle}{Proceedings of the 34th International
+  Conference on Machine Learning (ICML)}, volume~\bibinfo{volume}{70} of
+  \textit{\bibinfo{series}{Proceedings of Machine Learning Research}},
+  \bibinfo{year}{2017}, pp. \bibinfo{pages}{1321--1330}. \URLprefix
+  \url{https://proceedings.mlr.press/v70/guo17a.html}.
+%Type = Inproceedings
+\bibitem[{Omelianchuk et~al.(2020)Omelianchuk, Atrasevych, Chernodub, and
+  Skurzhanskyi}]{Omelianchuk_2020}
+\bibinfo{author}{K.~Omelianchuk}, \bibinfo{author}{V.~Atrasevych},
+  \bibinfo{author}{A.~Chernodub}, \bibinfo{author}{O.~Skurzhanskyi},
+\newblock \bibinfo{title}{{GECToR} -- grammatical error correction: Tag, not
+  rewrite},
+\newblock in: \bibinfo{booktitle}{Proceedings of the Fifteenth Workshop on
+  Innovative Use of NLP for Building Educational Applications},
+  \bibinfo{year}{2020}, pp. \bibinfo{pages}{163--170}.
+  \DOIprefix\doi{10.18653/v1/2020.bea-1.16}.
+
+\end{thebibliography}
