@@ -132,10 +132,12 @@ def main():
     if a.server:
         u = urllib.parse.urlparse(a.server); ctx = ssl.create_default_context(cafile=a.cafile)
         if a.cafile: ctx.check_hostname = False
-        conn = http.client.HTTPSConnection(u.hostname, u.port or 443, context=ctx, timeout=60); conn.connect()
+        def connect():
+            c = http.client.HTTPSConnection(u.hostname, u.port or 443, context=ctx, timeout=60); c.connect(); return c
+        conn = connect()
     docs = [json.loads(l) for l in open(a.docs, encoding='utf-8') if l.strip()]
     if a.limit: docs = docs[:a.limit]
-    rows, outs = [], []; t_run = time.perf_counter()
+    rows, outs = [], []; retries = 0; t_run = time.perf_counter()
     for d in docs:
         segs = d.get('segments') or segment(d['text'].split()); out_doc = []; td0 = time.perf_counter()
         for k, words in enumerate(segs):
@@ -149,10 +151,21 @@ def main():
             req_b = resp_b = 0; t_net = t_srv = 0.0
             if deferred:
                 body = json.dumps(dict(doc=str(d['doc']), seg=k, words=words), ensure_ascii=False).encode('utf-8')
-                t1 = time.perf_counter()
-                conn.request('POST', '/correct', body=body, headers={'Content-Type': 'application/json'})
-                r = conn.getresponse(); data = r.read(); t_net = (time.perf_counter() - t1) * 1000
-                t_srv = float(r.getheader('X-Compute-Ms', 0)); rep = json.loads(data); tags, conf = rep['tags'], np.asarray(rep['conf'])
+                for attempt in range(6):
+                    try:
+                        t1 = time.perf_counter()
+                        conn.request('POST', '/correct', body=body, headers={'Content-Type': 'application/json'})
+                        r = conn.getresponse(); data = r.read(); t_net = (time.perf_counter() - t1) * 1000
+                        if r.status != 200: raise RuntimeError('HTTP %d' % r.status)
+                        rep = json.loads(data); break
+                    except Exception as e:
+                        if attempt == 5: raise
+                        print('request failed (%s), retrying' % type(e).__name__, file=sys.stderr); retries += 1
+                        time.sleep(2 * (attempt + 1))
+                        try: conn.close()
+                        except Exception: pass
+                        conn = connect()
+                t_srv = float(r.getheader('X-Compute-Ms', 0)); tags, conf = rep['tags'], np.asarray(rep['conf'])
                 req_b, resp_b = len(body), len(data)
             o = [apply_tag(w, t) if (t != 'K' and passes(t, c)) else w for w, t, c in zip(words, tags, conf)]
             o = ' '.join(x for x in o if x).split(); out_doc.append(o)
@@ -178,7 +191,7 @@ def main():
              roundtrip_p50_ms=round(float(np.median([r['roundtrip_ms'] for r in rows if r['deferred']])), 3) if dfr.any() else None,
              server_compute_p50_ms=round(float(np.median([r['server_compute_ms'] for r in rows if r['deferred']])), 3) if dfr.any() else None,
              doc_p50_ms=round(float(np.median(docms)), 3), doc_p95_ms=round(float(np.percentile(docms, 95)), 3),
-             t_start_unix=time.time() - wall, t_end_unix=time.time())
+             request_retries=retries, t_start_unix=time.time() - wall, t_end_unix=time.time())
     json.dump(S, open(os.path.join(a.out, 'summary.json'), 'w'), indent=1); print(json.dumps(S, indent=1))
 
 
