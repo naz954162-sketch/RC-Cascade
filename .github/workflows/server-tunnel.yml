@@ -1,0 +1,33 @@
+# Starts the RC-Cascade correction service on a GitHub x86 machine and opens a public HTTPS address for it
+# (Cloudflare quick tunnel), so that a phone or a board can use it. The address is shown on the run's summary page.
+name: server-tunnel
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {description: 'how long to keep the server running', default: '120'}
+permissions: {contents: read}
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install torch==2.15.0 transformers==5.25.1 numpy
+      - name: Start correction service
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout key.pem -out cert.pem -subj /CN=localhost
+          nohup python code/edge/server_https.py --cert cert.pem --key key.pem --host 127.0.0.1 --port 8443 --threads 2 > server.log 2>&1 &
+          for i in $(seq 1 180); do grep -q ready server.log && break; sleep 5; done; cat server.log; grep -q ready server.log
+      - name: Open public address
+        run: |
+          curl -sL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8443 --no-tls-verify > tunnel.log 2>&1 &
+          for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1); [ -n "$URL" ] && break; sleep 2; done
+          sleep 15; curl -s "$URL/health"; echo
+          echo "## Server address" >> $GITHUB_STEP_SUMMARY
+          echo "Copy this into the phone: **$URL**" >> $GITHUB_STEP_SUMMARY
+          echo "SERVER ADDRESS: $URL"
+      - name: Keep the server running
+        run: sleep $(( ${{ inputs.minutes }} * 60 ))
