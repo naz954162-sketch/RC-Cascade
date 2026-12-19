@@ -1,7 +1,0 @@
-variant dF dF_sd dR dR_sd defer x
-+~temperature~scaling -0.0534371 1.09005 -0.0828714 1.16322 0.0881928 0
-w/o~finite-sample~correction 0.44667 0.413044 0.67987 0.719701 0.0910843 1
-w/o~deferral~(device~only) -10.6496 1.88384 -1.45172 1.3529 0 2
-w/o~INT8~(FP32~device) -0.0377566 1.06386 0.199631 1.04646 0.0857831 3
-w/o~BiGRU~head~(linear) -0.222521 0 -2.51992 0 0.0939759 4
-w/o~edit~gate~($\lambda$=0) 8.0009 1.12807 34.0678 0.854377 0.0910843 5
