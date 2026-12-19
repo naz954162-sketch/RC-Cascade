@@ -25,7 +25,9 @@ jobs:
           curl -sL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x cloudflared
           nohup ./cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8443 --no-tls-verify > tunnel.log 2>&1 &
           for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1); [ -n "$URL" ] && break; sleep 2; done
-          sleep 15; curl -s "$URL/health"; echo
+          echo "tunnel log:"; tail -n 5 tunnel.log
+          [ -n "$URL" ] || { echo "no tunnel address found"; exit 1; }
+          for i in $(seq 1 30); do curl -s -m 10 "$URL/health" && break; sleep 5; done; echo
           echo "## Server address" >> $GITHUB_STEP_SUMMARY
           echo "Copy this into the phone: **$URL**" >> $GITHUB_STEP_SUMMARY
           echo "SERVER ADDRESS: $URL"
