@@ -1,0 +1,8 @@
+name,enc,head,scheme,seed,lr,epochs,params_M,train_sec,int8_MB
+dev_bigru_s3,asafaya/bert-mini-arabic,bigru,sweet,3,0.0001,2,12.29,3746.1,13.34
+dev_bigru_s0,asafaya/bert-mini-arabic,bigru,sweet,0,0.0001,2,12.29,3753.3,13.34
+dev_bigru_s1,asafaya/bert-mini-arabic,bigru,sweet,1,0.0001,2,12.29,3216.9,13.34
+dev_bigru_s4,asafaya/bert-mini-arabic,bigru,sweet,4,0.0001,2,12.29,3228.9,13.34
+dev_linear_s0,asafaya/bert-mini-arabic,linear,sweet,0,0.0001,2,12.0,4741.9,12.15
+dev_bigru_s2,asafaya/bert-mini-arabic,bigru,sweet,2,0.0001,2,12.29,5028.3,13.34
+gector_mini_s0,asafaya/bert-mini-arabic,linear,gector,0,0.0001,2,12.83,4547.5,13.0

@@ -1,0 +1,4 @@
+name,fp32_MB,int8_MB,params_M
+dev_bigru_s0,46.74,12.72,12.29
+dev_linear_s0,45.61,11.59,12.0
+sweet_server,1027.77,,269.42

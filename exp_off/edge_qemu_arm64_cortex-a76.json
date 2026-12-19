@@ -1,0 +1,18 @@
+{
+ "machine": "aarch64",
+ "emulated_cpu": "cortex-a76",
+ "config": "shared",
+ "emulated": true,
+ "n_docs": 968,
+ "n_segments": 3313,
+ "identical_docs": 953,
+ "identical_defer_segments": 3312,
+ "max_abs_u_diff_vs_x86": 0.04349999999999998,
+ "deferred_share": 0.0915,
+ "offloaded_byte_share": 0.2447,
+ "peak_rss_MB": 226.2,
+ "emulated_wall_s": 483.256,
+ "bytes_sent": 165761,
+ "bytes_received": 198770,
+ "platform": "Linux-6.18.44-fc-v3140-aarch64-x86_64-with-glibc2.39"
+}

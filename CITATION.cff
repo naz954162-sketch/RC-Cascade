@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "RC-Cascade: Risk-Controlled Edge–Cloud Cascading for Arabic Grammatical Error Correction"
+message: "If you use this code, please cite the accompanying article."
+authors:
+  - family-names: "Alhamdan"
+    given-names: "Lulua A."
+  - family-names: "Alsabet"
+    given-names: "Reham"
+  - family-names: "Naaz"
+    given-names: "Huma"
+  - family-names: "Aldahmash"
+    given-names: "Hend"
+  - family-names: "Alsaif"
+    given-names: "Hissa"
+  - family-names: "Almegren"
+    given-names: "Afnan"

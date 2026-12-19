@@ -1,0 +1,18 @@
+key,venue,technique,arabic,edge,calib,ocbound,offload,quant,limitation
+Li_2021,ACL 2021,Token-level early exit,x,y,p,x,x,x,No error-rate guarantee
+Ge_2022,EMNLP 2022,Int8 seq2seq,x,y,x,x,x,y,Applies every edit
+Alhafni_2023,EMNLP 2023,AraBART+Morph+GED,y,x,x,x,x,x,GPU-scale seq2seq
+Kwon_2023,ArabicNLP 2023,"LLM prompting, seq2edit",y,x,x,x,x,x,LLMs over-correct
+Gupta_2024,ICLR 2024,LM cascade deferral,x,p,p,x,p,x,Empirical thresholds
+Chen_2024,TMLR 2024,LLM API cascade,x,x,x,x,p,x,No rate guarantee
+Alhafni_2025,ACL 2025,Data-derived edit tagging,y,p,x,x,x,x,No OC control
+Mahmoud_2025,JKSU-CIS 2025,Multi-task seq2seq,y,x,x,x,x,x,Server-side only
+Park_2025,EMNLP 2025,LLM post-correction,x,x,x,p,x,x,Several LLM calls
+Goto_2026,BEA 2026,Edit-level voting,x,x,x,p,x,x,No stated bound
+Jeddi_2026,DATE 2026,Quantized-GNN recalibration,x,y,y,x,x,y,Not a correction task
+Mohri_2024,ICML 2024,Conformal claim filtering,x,x,y,p,x,x,Claims not edits; no deferral
+Jung_2025,ICLR 2025,Guaranteed judge cascade,x,x,y,p,p,x,Label-level risk; no offload budget
+Overman_2025,NeurIPS 2025,CRC model arbitration,x,x,y,p,p,x,Multiple choice; no edit-level risk
+Qorib_2023,EMNLP 2023,Edit quality estimation,x,x,p,x,x,x,No risk target; server-scale models
+LauferGoldshtein_2023,ICLR 2023,Pareto testing of configurations,x,y,x,y,x,x,No device--server split
+Rabanser_2025,NeurIPS 2025,Confidence-tuned deferral,x,p,y,x,p,x,No error or deferral guarantee
