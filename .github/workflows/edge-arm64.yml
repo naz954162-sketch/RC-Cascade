@@ -1,0 +1,77 @@
+# End-to-end edge-cloud measurement on real Arm64 hardware over the public internet.
+# edge   : GitHub-hosted Arm64 runner (ubuntu-24.04-arm) runs the edge client
+# server : GitHub-hosted x86 runner runs the correction service behind a Cloudflare quick tunnel
+# Needs: data/eval_bundle.tgz.enc in the repository and the repository secret DOCS_KEY.
+name: edge-arm64
+on:
+  workflow_dispatch:
+    inputs:
+      config: {description: 'shared or ld_tg', default: 'shared'}
+permissions: {contents: read, actions: read}
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install torch==2.15.0 transformers==5.25.1 numpy
+      - name: Start correction service
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout key.pem -out cert.pem -subj /CN=localhost
+          nohup python code/edge/server_https.py --cert cert.pem --key key.pem --host 127.0.0.1 --port 8443 --threads 2 > server.log 2>&1 &
+          for i in $(seq 1 180); do grep -q ready server.log && break; sleep 5; done; cat server.log; grep -q ready server.log
+      - name: Open Cloudflare quick tunnel
+        run: |
+          curl -sL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8443 --no-tls-verify > tunnel.log 2>&1 &
+          for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1); [ -n "$URL" ] && break; sleep 2; done
+          sleep 15; echo "$URL" > url.txt; echo "tunnel: $URL"; curl -s "$URL/health"; echo
+      - uses: actions/upload-artifact@v4
+        with: {name: tunnel-url, path: url.txt}
+      - name: Serve until the edge job has finished
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for i in $(seq 1 800); do
+            gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --jq '.artifacts[].name' | grep -q '^edge-arm64-results$' && break
+            sleep 10
+          done
+          tail -n 3 server.log
+  edge:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.5.3 onnxruntime==1.29.0 tokenizers==0.23.3 huggingface-hub pandas
+      - name: Hardware
+        run: |
+          { lscpu; free -m; uname -a; python -c "import platform; print(platform.machine())"; } | tee lscpu.txt
+      - name: Decrypt evaluation documents and fetch the vocabulary
+        env: {DOCS_KEY: '${{ secrets.DOCS_KEY }}'}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in data/eval_bundle.tgz.enc -pass env:DOCS_KEY | tar xzf - -C .
+          wc -l test_docs.jsonl
+          python -c "from huggingface_hub import hf_hub_download as h; print(h('asafaya/bert-mini-arabic','vocab.txt'))" > vocab_path.txt
+      - name: Wait for the tunnel URL
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for i in $(seq 1 180); do
+            gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --jq '.artifacts[].name' | grep -q '^tunnel-url$' && break; sleep 10
+          done
+          gh run download ${{ github.run_id }} -n tunnel-url -R ${{ github.repository }}; cat url.txt
+      - name: Round-trip time over the internet
+        run: python code/edge/rtt_probe.py "$(cat url.txt)" 100 | tee rtt.txt
+      - name: End-to-end run on Arm64 (968 documents)
+        run: |
+          ART=models/artifact.json; REF=test_offline_reference.json
+          if [ "${{ inputs.config }}" = "ld_tg" ]; then ART=models/artifact_ld_tg.json; REF=test_offline_reference_ld_tg.json; fi
+          python code/edge/edge_client.py --model models/dev_bigru_s0_int8.onnx --vocab "$(cat vocab_path.txt)" --artifact $ART \
+            --docs test_docs.jsonl --server "$(cat url.txt)" --threads 1 --out run_1 > /dev/null
+          mkdir -p out exp_off
+          python code/edge/summarize_run.py --run run_1 --name arm64_cloud --ping rtt.txt --reference $REF --out exp_off
+          cp exp_off/edge_e2e_arm64_cloud.json run_1/summary.json run_1/segments.csv rtt.txt lscpu.txt out/
+      - uses: actions/upload-artifact@v4
+        with: {name: edge-arm64-results, path: out}
