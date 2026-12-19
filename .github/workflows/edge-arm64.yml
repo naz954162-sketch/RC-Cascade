@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install torch==2.15.0 transformers==5.25.1 numpy
       - name: Start correction service
@@ -28,7 +28,7 @@ jobs:
           nohup ./cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8443 --no-tls-verify > tunnel.log 2>&1 &
           for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1); [ -n "$URL" ] && break; sleep 2; done
           sleep 15; echo "$URL" > url.txt; echo "tunnel: $URL"; curl -s "$URL/health"; echo
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: {name: tunnel-url, path: url.txt}
       - name: Serve until the edge job has finished
         env: {GH_TOKEN: '${{ github.token }}'}
@@ -42,8 +42,8 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install numpy==2.5.3 onnxruntime==1.29.0 tokenizers==0.23.3 huggingface-hub pandas
       - name: Hardware
@@ -52,7 +52,11 @@ jobs:
       - name: Decrypt evaluation documents and fetch the vocabulary
         env: {DOCS_KEY: '${{ secrets.DOCS_KEY }}'}
         run: |
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in data/eval_bundle.tgz.enc -pass env:DOCS_KEY | tar xzf - -C .
+          F=$(ls data/eval_bundle.tgz.enc eval_bundle.tgz.enc .github/workflows/eval_bundle.tgz.enc 2>/dev/null | head -1)
+          echo "encrypted bundle: $F"; [ -n "$F" ] || { echo "eval_bundle.tgz.enc not found in the repository"; exit 1; }
+          [ -n "$DOCS_KEY" ] || { echo "repository secret DOCS_KEY is not set"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$F" -pass env:DOCS_KEY -out bundle.tgz
+          tar xzf bundle.tgz -C . && rm bundle.tgz
           wc -l test_docs.jsonl
           python -c "from huggingface_hub import hf_hub_download as h; print(h('asafaya/bert-mini-arabic','vocab.txt'))" > vocab_path.txt
       - name: Wait for the tunnel URL
@@ -73,5 +77,9 @@ jobs:
           mkdir -p out exp_off
           python code/edge/summarize_run.py --run run_1 --name arm64_cloud --ping rtt.txt --reference $REF --out exp_off
           cp exp_off/edge_e2e_arm64_cloud.json run_1/summary.json run_1/segments.csv rtt.txt lscpu.txt out/
-      - uses: actions/upload-artifact@v4
+      - name: Collect results (also on failure, so that the server job stops)
+        if: always()
+        run: mkdir -p out && cp -f rtt.txt lscpu.txt out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v5
+        if: always()
         with: {name: edge-arm64-results, path: out}
