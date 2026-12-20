@@ -1,5 +1,0 @@
-- Edge-cloud Arabic corrector with guaranteed over-correction and byte budgets.
-- One device-side confidence drives both the offload rule and the edit gate.
-- Full pipeline run over TLS; deployed outputs match the offline evaluation.
-- Type-aware gate and learned deferral raise M2 F0.5 under a 30% byte budget.
-- With 25 calibration documents, heuristic thresholds overshoot their target.
